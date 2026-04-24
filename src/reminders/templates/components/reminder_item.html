@@ -1,0 +1,60 @@
+<div class="reminder-item {% if reminder.priority.value == 'HIGH' %}priority-high{% elif reminder.priority.value == 'LOW' %}priority-low{% endif %}" data-reminder-id="{{ reminder.id }}" data-reminder-content="{{ reminder.content }}" data-reminder-priority="{{ reminder.priority.value }}">
+    <!-- View mode -->
+    <div class="reminder-view-mode">
+        <div class="reminder-text">{{ reminder.content | linkify | safe }}</div>
+        
+        <div class="reminder-footer">
+            <div class="reminder-meta">
+                <span class="due-date">Due: {{ reminder.due_date.strftime('%Y-%m-%d') }}</span>
+                <span class="created-at">Created: {{ reminder.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+            </div>
+            
+            <div class="reminder-actions">
+                <button class="btn btn-success btn-sm complete-btn" data-reminder-id="{{ reminder.id }}">
+                    ✓ Complete
+                </button>
+                
+                <div class="snooze-dropdown">
+                    <button class="btn btn-secondary btn-sm snooze-toggle">
+                        ⏰ Snooze ▾
+                    </button>
+                    {% include "components/snooze_buttons.html" %}
+                </div>
+                
+                <button class="btn btn-outline btn-sm edit-btn" data-reminder-id="{{ reminder.id }}">
+                    ✎ Edit
+                </button>
+                
+                <button class="btn btn-outline btn-sm delete-btn" data-reminder-id="{{ reminder.id }}" title="Delete reminder" aria-label="Delete reminder">
+                    <svg class="delete-icon" viewBox="0 0 16 16" role="img" aria-hidden="true">
+                        <line x1="4" y1="4" x2="12" y2="12"></line>
+                        <line x1="12" y1="4" x2="4" y2="12"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Edit mode (hidden by default) -->
+    <div class="reminder-edit-mode" style="display: none;">
+        <div class="edit-form-inline">
+            <textarea class="edit-content-input" rows="2" placeholder="Enter reminder text...">{{ reminder.content }}</textarea>
+            
+            <div class="edit-controls-row">
+                <div class="priority-control priority-control--inline">
+                    <span class="priority-label">Priority:</span>
+                    <div class="priority-segmented priority-segmented--small">
+                        <button type="button" class="seg-btn {% if reminder.priority.value == 'LOW' %}seg-btn--active{% endif %}" data-value="LOW">Low</button>
+                        <button type="button" class="seg-btn {% if reminder.priority.value == 'NORMAL' %}seg-btn--active{% endif %}" data-value="NORMAL">Normal</button>
+                        <button type="button" class="seg-btn {% if reminder.priority.value == 'HIGH' %}seg-btn--active{% endif %}" data-value="HIGH">High</button>
+                    </div>
+                </div>
+                
+                <div class="edit-actions">
+                    <button class="btn btn-secondary btn-sm cancel-edit-btn">Cancel</button>
+                    <button class="btn btn-primary btn-sm save-edit-btn">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

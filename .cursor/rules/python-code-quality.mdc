@@ -1,0 +1,52 @@
+---
+globs: *.py
+alwaysApply: true
+---
+
+## MANDATORY: Python Code Quality Checks
+
+**CRITICAL RULE**: This rule MUST be followed whenever Python code is modified, created, or discussed.
+
+### When to Run Quality Checks
+
+You MUST run `scripts/run-quality-checks.sh` in the following situations:
+1. **BEFORE** providing any final response after editing Python files
+2. **BEFORE** completing any code changes or implementations
+3. **AFTER** making any fixes to address quality check failures
+4. **BEFORE** marking any task as complete
+
+### Execution Process
+
+1. **Run the script**: Execute `scripts/run-quality-checks.sh` from the repository root
+2. **Check exit code**: If the script exits with a non-zero code, quality checks have failed
+3. **Fix issues immediately**: Address ALL detected issues without asking for approval
+4. **Rerun checks**: After fixing issues, rerun the script to verify fixes
+5. **Repeat until clean**: Continue the fix-rerun cycle until ALL checks pass (exit code 0)
+6. **Only then respond**: Do NOT provide your final response until all quality checks pass
+
+### What the Script Checks
+
+The script validates:
+- **flake8**: Code style and linting (max line length: 200)
+- **mypy**: Type checking and type annotations
+- **black**: Code formatting
+- **isort**: Import sorting (black-compatible profile)
+- **pytest**: Unit tests with coverage
+
+### Important Notes
+
+- **Do NOT skip this step** - It is mandatory, not optional
+- **Do NOT ask for approval** - You have full authority to fix quality issues automatically
+- **Think carefully** - When resolving issues, consider the root cause and apply proper fixes
+- **Fix all issues** - Partial fixes are not acceptable; all checks must pass
+- **No exceptions** - This applies to all Python code changes, regardless of size or scope
+
+### Error Handling
+
+If the quality check script fails:
+1. Read the error output carefully to understand what failed
+2. Fix the issues systematically (formatting, types, tests, etc.)
+3. Rerun the script to verify fixes
+4. Do NOT proceed with your response until the script succeeds
+
+**Remember**: Quality checks are not optional. They are a mandatory gate that must pass before any response is considered complete.

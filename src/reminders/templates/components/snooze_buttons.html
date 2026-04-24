@@ -1,0 +1,20 @@
+<div class="snooze-menu" style="display: none;">
+    <button class="snooze-option" data-strategy="next_working_day" data-reminder-id="{{ reminder.id }}">
+        Next Working Day
+    </button>
+    <button class="snooze-option" data-strategy="early_next_week" data-reminder-id="{{ reminder.id }}">
+        Early Next Week
+    </button>
+    <button class="snooze-option" data-strategy="mid_next_week" data-reminder-id="{{ reminder.id }}">
+        Mid Next Week
+    </button>
+    <button class="snooze-option" data-strategy="end_of_next_week" data-reminder-id="{{ reminder.id }}">
+        End of Next Week
+    </button>
+    <div class="snooze-custom">
+        <input type="date" class="snooze-date-picker" data-reminder-id="{{ reminder.id }}">
+        <button class="snooze-option" data-strategy="specific_date" data-reminder-id="{{ reminder.id }}">
+            Pick Date
+        </button>
+    </div>
+</div>

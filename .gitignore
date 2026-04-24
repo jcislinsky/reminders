@@ -1,0 +1,17 @@
+# Project data
+data/reminders.csv
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+
+# Cursor
+.cursor/worktrees.json

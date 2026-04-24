@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Reminders{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <!-- Create New Reminder Form -->
+    <section class="create-reminder">
+        <h2>Create New Reminder</h2>
+        <form id="create-form" class="reminder-form">
+            <!-- Primary field: Content -->
+            <div class="form-group form-group--primary">
+                <label for="content" class="label--primary">What do you need to remember?</label>
+                <textarea id="content" name="content" rows="2" required placeholder="Enter reminder text or URL..."></textarea>
+            </div>
+
+            <!-- Quick-add date chips -->
+            <div class="quick-add-row">
+                <span class="quick-add-label">Due:</span>
+                <button type="button" class="chip" data-days="0">Today</button>
+                <button type="button" class="chip" data-strategy="next_working_day">Tomorrow</button>
+                <button type="button" class="chip chip--active" data-strategy="early_next_week">Early Next Week</button>
+                <button type="button" class="chip" data-strategy="mid_next_week">Mid Next Week</button>
+                <button type="button" class="chip" data-strategy="end_of_next_week">End of Next Week</button>
+            </div>
+
+            <!-- Optional fields row -->
+            <div class="optional-row">
+                <div class="form-group form-group--optional">
+                    <label for="due_date" class="label--optional">Due Date</label>
+                    <input type="date" id="due_date" name="due_date">
+                </div>
+                <div class="priority-control">
+                    <label class="label--optional">Priority</label>
+                    <input type="hidden" id="priority" name="priority" value="NORMAL">
+                    <div class="priority-segmented">
+                        <button type="button" class="seg-btn" data-value="LOW">Low</button>
+                        <button type="button" class="seg-btn seg-btn--active" data-value="NORMAL">Normal</button>
+                        <button type="button" class="seg-btn" data-value="HIGH">High</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit aligned right -->
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Add Reminder</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- Search Bar -->
+    <section class="search-section">
+        <form method="GET" action="/" class="search-form" role="search">
+            <div class="search-input-wrapper">
+                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input
+                    type="search"
+                    id="search-input"
+                    name="q"
+                    placeholder="Search reminders... (press / to focus)"
+                    value="{{ data.search_query or '' }}"
+                    autocomplete="off"
+                >
+                {% if data.search_query %}
+                <a href="/" class="search-clear" title="Clear search">&times;</a>
+                {% endif %}
+            </div>
+        </form>
+    </section>
+
+    <!-- Search Results Header -->
+    {% if data.search_query %}
+    <section class="search-results-header">
+        {% if data.total_results > 0 %}
+        <p>Showing {{ data.total_results }} result{{ 's' if data.total_results != 1 else '' }} for "<strong>{{ data.search_query }}</strong>" <a href="/" class="clear-link">Clear</a></p>
+        {% else %}
+        <div class="empty-state">
+            <p>No reminders found matching "<strong>{{ data.search_query }}</strong>". <a href="/">Clear search</a></p>
+        </div>
+        {% endif %}
+    </section>
+    {% endif %}
+
+    <!-- Calendar View (hidden during search) -->
+    {% if data.calendar_view %}
+    <section class="calendar-section">
+        <h2>Calendar</h2>
+        <div class="calendar-view">
+            <div class="calendar-header">
+                <span class="calendar-header-spacer"></span>
+                <span>Mon</span><span>Tue</span><span>Wed</span>
+                <span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+            {% for week in data.calendar_view %}
+            <div class="calendar-week">
+                <div class="calendar-week-label">{{ week.week_label }}</div>
+                <div class="calendar-week-days">
+                    {% for day in week.days %}
+                    <div class="calendar-day {% if day.is_today %}calendar-day--today{% endif %}{% if day.is_past %} calendar-day--past{% endif %}">
+                        <span class="calendar-day-num">{{ day.day_num }}</span>
+                        <div class="calendar-day-dots">
+                            {% for i in range(day.priorities.HIGH) %}
+                                <span class="dot dot--high"></span>
+                            {% endfor %}
+                            {% for i in range(day.priorities.NORMAL) %}
+                                <span class="dot dot--normal"></span>
+                            {% endfor %}
+                            {% for i in range(day.priorities.LOW) %}
+                                <span class="dot dot--low"></span>
+                            {% endfor %}
+                            {% for i in range(day.priorities.COMPLETED) %}
+                                <span class="dot dot--completed"></span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Actionable Items -->
+    <section class="actionable-section">
+        <h2>Actionable Items</h2>
+        
+        <!-- Overdue -->
+        {% if data.overdue %}
+        <div class="reminder-group overdue-group">
+            <h3 class="group-title">⚠️ Overdue ({{ data.overdue|length }})</h3>
+            <div class="reminder-list">
+                {% for reminder in data.overdue %}
+                    {% include "components/reminder_item.html" %}
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Due Today -->
+        {% if data.today %}
+        <div class="reminder-group today-group">
+            <h3 class="group-title">📅 Due Today ({{ data.today|length }})</h3>
+            <div class="reminder-list">
+                {% for reminder in data.today %}
+                    {% include "components/reminder_item.html" %}
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if not data.overdue and not data.today %}
+        <div class="empty-state">
+            <p>🎉 No actionable items! You're all caught up.</p>
+        </div>
+        {% endif %}
+    </section>
+
+    <!-- Upcoming Reminders -->
+    <section class="upcoming-section">
+        <h2>Upcoming Reminders</h2>
+        
+        <!-- This Week (by day) -->
+        {% if data.this_week_by_day %}
+            {% for day_name, reminders in data.this_week_by_day.items() %}
+            <div class="reminder-group upcoming-group">
+                <h3 class="group-title">{{ day_name }} ({{ reminders|length }})</h3>
+                <div class="reminder-list">
+                    {% for reminder in reminders %}
+                        {% include "components/reminder_item.html" %}
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Future Weeks -->
+        {% if data.upcoming_by_week %}
+            {% for week_label, reminders in data.upcoming_by_week.items() %}
+            <div class="reminder-group upcoming-group">
+                <h3 class="group-title">📆 {{ week_label }} ({{ reminders|length }})</h3>
+                <div class="reminder-list">
+                    {% for reminder in reminders %}
+                        {% include "components/reminder_item.html" %}
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        {% endif %}
+
+        {% if not data.this_week_by_day and not data.upcoming_by_week %}
+        {% if not data.search_query %}
+        <div class="empty-state">
+            <p>No upcoming reminders scheduled.</p>
+        </div>
+        {% endif %}
+        {% endif %}
+    </section>
+
+    <!-- Completed Reminders (only shown during search) -->
+    {% if data.search_query and data.completed %}
+    <section class="completed-section">
+        <h2>Completed</h2>
+        <div class="reminder-group completed-group">
+            <h3 class="group-title">Completed ({{ data.completed|length }})</h3>
+            <div class="reminder-list">
+                {% for reminder in data.completed %}
+                    {% include "components/reminder_item.html" %}
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+</div>
+
+<!-- Toast notification container -->
+<div id="toast-container"></div>
+{% endblock %}

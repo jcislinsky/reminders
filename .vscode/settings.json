@@ -1,0 +1,11 @@
+{
+    "editor.rulers": [120],
+    "files.exclude": {
+        "**/.git": false,
+        "**/.pytest_cache": true,
+        "**/.mypy_cache": true,
+        "**/.coverage": true,
+        "**/__pycache__": true,
+    },
+    "flake8.cwd": "${workspaceFolder}/src/"
+}

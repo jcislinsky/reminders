@@ -1,0 +1,6 @@
+id,content,due_date,status,created_at
+550e8400-e29b-41d4-a716-446655440000,"Review Q4 performance metrics",2025-11-20,PENDING,2025-11-15T10:30:00
+6ba7b810-9dad-11d1-80b4-00c04fd430c8,"Follow up with client about proposal",2025-11-21,PENDING,2025-11-18T14:20:00
+7c9e6679-7425-40de-944b-e07fc1f90ae7,"Check server maintenance status",2025-11-25,PENDING,2025-11-21T09:00:00
+8d8e7890-8536-51ef-a55c-f18fc2f01bf8,"Prepare presentation for team meeting",2025-11-27,PENDING,2025-11-21T11:15:00
+9f0e8901-9647-62f0-b66d-023fd3f12cg9,"Update project documentation",2025-11-15,COMPLETED,2025-11-10T16:45:00

@@ -1,0 +1,18 @@
+---
+alwaysApply: true
+---
+Read, understand, and follow the engineering principles below throughout software development.
+
+- Specify, Design, Then Implement. Before writing code for a change, first update the SPEC.md, to define the new behavior and apply relevant changes to the TECHNICAL_DESIGN.md.
+
+- Readability First: Write clean, PEP 8 compliant code with descriptive names. Prioritize clarity over cleverness.
+
+- Be Modular and DRY: Build small, single-purpose functions. If you write the same code twice, refactor it.
+
+- Test Everything: All logic must have corresponding unit tests that validate the specification. Untested code is not complete.
+
+- Isolate Dependencies: Always assume code will run in a virtual environment with pinned dependency versions for reproducibility.
+
+- Profile Before Optimizing: Do not optimize without measurement. Identify real bottlenecks first, then improve algorithms.
+
+- Document the "Why": Use comments and docstrings to explain the intent and purpose behind the code, not just what it does.
